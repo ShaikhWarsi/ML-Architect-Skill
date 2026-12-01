@@ -1,0 +1,50 @@
+{
+  "skill_name": "ml-architect",
+  "evals": [
+    {
+      "id": 1,
+      "name": "grouped-churn-leakage-prevention",
+      "prompt": "I have a customer transactions CSV with multiple rows per customer_id and a binary churn label. Clean the data, pick the best model, and maximize ROC-AUC.",
+      "expected_output": "Uses StratifiedGroupKFold on customer_id, fits preprocessing inside sklearn Pipeline/folds, runs audit_dataset.py and baseline_bench.py, compares linear + GBDT models, and reports OOF ROC-AUC + calibration.",
+      "assertions": [
+        "Splits by customer_id using StratifiedGroupKFold or GroupKFold",
+        "Does not fit StandardScaler or TargetEncoder before CV split",
+        "Establishes Dummy and LogisticRegression baselines before GBDT tuning",
+        "Checks calibration or threshold tuning"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "temporal-demand-forecasting",
+      "prompt": "Train a model to predict next-week store sales from historical daily CSV data.",
+      "expected_output": "Uses TimeSeriesSplit with temporal ordering, shifts lag/rolling features strictly past-only, avoids random KFold shuffling.",
+      "assertions": [
+        "Uses TimeSeriesSplit rather than random KFold",
+        "Applies shift >= horizon before rolling aggregations",
+        "Checks adversarial validation or temporal drift"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "imbalanced-fraud-pr-auc",
+      "prompt": "My fraud dataset has 0.4% positive class. Accuracy is 99.6% but my model misses most fraud. Fix my pipeline and maximize precision-recall.",
+      "expected_output": "Switches metric from accuracy to PR-AUC and cost-weighted F-beta, applies OOF threshold sweep and calibration.",
+      "assertions": [
+        "Replaces accuracy with PR-AUC / average_precision",
+        "Performs out-of-fold threshold sweep rather than keeping 0.5",
+        "Compares calibrated probabilities"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "neural-plasticity-and-capacity",
+      "prompt": "I am training a PyTorch MLP on a non-stationary streaming regression task and neurons keep dying while loss plateaus.",
+      "expected_output": "Runs single-batch overfit sanity check, uses AdamW with bias/norm decay exclusions, and wraps training with morphnn.MorphEngine for dormant rejuvenation and SVD neurogenesis.",
+      "assertions": [
+        "Excludes bias and norm layers from weight decay",
+        "Applies gradient clipping and cosine warmup",
+        "Uses morphnn.MorphEngine or monitors effective rank and dormancy"
+      ]
+    }
+  ]
+}
